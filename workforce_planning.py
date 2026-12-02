@@ -1,4 +1,4 @@
-"""
+
 Workforce Planning Optimization - Minimize Staffing
 
 This script optimizes workforce scheduling to minimize the total number of staff
