@@ -1,64 +1,161 @@
-## Optimise Workforce Planning using Linear Programming with Python 👷
-*What is the minimum number of temporary workers you need to hire to absorb your weekly workload while ensuring employee retention?*
+# Workforce Planning & Resource Optimisation
 
-<p align="center">
-  <a href="https://www.samirsaci.com/optimize-workforce-planning-using-linear-programming-with-python/" target="_blank" rel="noopener noreferrer">
-    <img
-      alt="A diagram showing different aspects of the workforce planning problem, including time constraints, tasks planning, schedule constraints, workload forecasting, and workforce planning. The diagram outlines how these factors interact to optimize workforce management with Python."
-      align="center"
-      src="https://www.samirsaci.com/content/images/size/w1200/2025/12/temp-51.png"
-      style="max-width: 100%; height: auto;"
-    >
-  </a>
-</p>
+## Project Overview
 
-### Youtube Video
-Find in the link below a short animated video to explain the concept behind this solution:
-<div align="center">
-  <a href="https://www.youtube.com/watch?v=OdLeRR4rvt0"><img src="https://github.com/samirsaci/workforce-planning/blob/main/thumbnail.webp" alt="Explainer Video Link"></a>
-</div>
+This project explores a quantitative approach to workforce planning using Python and Integer Linear Programming (ILP). It applies mathematical optimisation to determine staffing requirements, allocate weekly shifts and balance operational demand with workforce availability.
 
-### Article
-In this [Article](https://www.samirsaci.com/optimize-workforce-planning-using-linear-programming-with-python/), we will build a linear optimisation to calculate the number of workers needed to ensure the proper resource allocation while reducing costs.
+The model demonstrates how prescriptive analytics can support workforce management, resource planning and operational decision-making while accounting for practical business constraints.
 
-[![This is an image](https://www.samirsaci.com/content/images/2025/12/image-1193.png)](https://www.samirsaci.com/optimize-workforce-planning-using-linear-programming-with-python/)
+## Business Problem
 
-## Code
-In this repository, you will find all the code used to explain the concepts presented in the article.
+Organisations frequently experience fluctuations in workload, creating challenges in maintaining appropriate staffing levels. Overstaffing increases operational expenditure, while understaffing can reduce productivity and service quality.
 
-### Files
-- `Linear Optimization Examples.ipynb` - Jupyter notebook with step-by-step analysis
-- `workforce_planning.py` - Standalone Python script
+This project addresses the challenge of determining an efficient workforce allocation strategy that satisfies daily operational requirements without unnecessary staffing.
 
-### Getting Started
-This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
+## Project Objectives
 
-```bash
-# Install dependencies
-uv sync
+- Minimise overall workforce requirements.
+- Allocate employees across weekly shift patterns.
+- Ensure adequate staffing coverage against daily demand.
+- Identify excess workforce capacity.
+- Support evidence-based resource planning.
+- Provide insights into potential labour cost efficiencies.
 
-# Run the Python script
-uv run python workforce_planning.py
+## Key Features
 
-# Or launch Jupyter notebook
-uv run jupyter notebook
-```
+- Integer Linear Programming optimisation model
+- Seven-day workforce capacity planning
+- Constraint-based shift allocation
+- Staffing demand and supply analysis
+- Workforce surplus identification
+- Data visualisation and operational reporting
+- Reproducible Python implementation
 
-### Dependencies
-- pandas
-- pulp
-- matplotlib
-- jupyter
+## Technical Stack
 
-## Go further
+| Technology | Application |
+|---|---|
+| Python | Data processing and model implementation |
+| Pandas | Data manipulation and workforce analysis |
+| PuLP | Mathematical optimisation |
+| Matplotlib | Data visualisation |
+| Jupyter Notebook | Exploratory analysis and model development |
+| UV | Dependency and environment management |
 
-- **The full write-up, with the reasoning behind the code:** [Optimize Workforce Planning using Linear Programming with Python](https://www.samirsaci.com/optimize-workforce-planning-using-linear-programming-with-python/?utm_source=github&utm_medium=readme&utm_campaign=workforce-planning)
-- **The video:** [Optimize Workforce Planning with Python (Source Code)](https://youtu.be/OdLeRR4rvt0)
-- **Test what you learned:** the [Supply Science App](https://supply-science.com/?utm_source=github&utm_medium=readme&utm_campaign=workforce-planning) has the business optimisation quizzes, free and in the browser.
-- **100+ case studies with their source code:** [samirsaci.com](https://www.samirsaci.com/?utm_source=github&utm_medium=readme&utm_campaign=workforce-planning)
+## Methodology
 
-## About me
+### 1. Workforce Demand Analysis
 
-Samir Saci, supply chain engineer and data scientist with ten years in operations across Asia and Europe. Founder of [LogiGreen](https://www.logi-green.com/), creator of [Supply Science](https://www.youtube.com/@SupplyScience).
-For consulting on analytics and sustainable supply chain transformation: [LogiGreen](https://www.logi-green.com/). More about me: [samirsaci.com/about](https://www.samirsaci.com/about/) · [LinkedIn](https://www.linkedin.com/in/samir-saci/)
+Daily staffing requirements are defined using operational workload assumptions to establish the minimum workforce needed throughout the week.
 
+### 2. Mathematical Model Development
+
+An Integer Linear Programming model is used to minimise the total headcount required across available shift patterns.
+
+### 3. Business Constraints
+
+The model incorporates the following scheduling assumptions:
+
+- Daily staffing allocation must satisfy operational demand.
+- Employees work five consecutive days.
+- Employees receive two consecutive rest days.
+- Workforce allocations must be non-negative integers.
+
+### 4. Optimisation and Resource Allocation
+
+The optimisation solver determines the number of employees assigned to each shift pattern while satisfying the defined constraints.
+
+### 5. Performance Analysis
+
+Model outputs are evaluated through daily workforce coverage, staffing surpluses and graphical comparisons of required and allocated resources.
+
+## Sample Workforce Demand
+
+| Day | Required Staff |
+|---|---:|
+| Monday | 31 |
+| Tuesday | 45 |
+| Wednesday | 40 |
+| Thursday | 40 |
+| Friday | 48 |
+| Saturday | 30 |
+| Sunday | 25 |
+
+## Baseline Model Results
+
+The original case study demonstrates that the example weekly staffing requirements can be satisfied with 53 workers under the specified scheduling constraints.
+
+The optimisation outputs include:
+
+- Total workforce requirement
+- Weekly shift allocation matrix
+- Daily staffing coverage
+- Excess workforce capacity
+- Demand versus supply visualisation
+
+These outputs provide a foundation for evaluating resource utilisation and identifying potential operational efficiencies.
+
+## Business Applications
+
+The methodology can be adapted to workforce planning challenges across:
+
+- Banking and financial services operations
+- Retail and customer service
+- Healthcare administration
+- Logistics and supply chain management
+- Contact centre operations
+- Manufacturing and service delivery
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| workforce_planning.py | Workforce optimisation implementation |
+| Linear Optimization Examples.ipynb | Analytical notebook |
+| requirements.txt | Python dependencies |
+| pyproject.toml | Project configuration |
+| uv.lock | Dependency lock file |
+| README.md | Project documentation |
+
+## Installation and Execution
+
+Install the required dependencies:
+
+`pip install -r requirements.txt`
+
+Execute the optimisation model:
+
+`python workforce_planning.py`
+
+Alternatively, using UV:
+
+`uv sync`
+
+`uv run python workforce_planning.py`
+
+The Python script generates workforce allocation results and a staffing comparison chart.
+
+## Future Enhancements
+
+- Workforce demand forecasting
+- Salary and labour expenditure modelling
+- Workforce budgeting and financial planning
+- What-if scenario and sensitivity analysis
+- Overtime and absenteeism modelling
+- Employee skill-based resource allocation
+- Interactive Power BI dashboards
+- Integration with enterprise workforce management systems
+
+## Skills Demonstrated by the Project
+
+Business Analytics | Workforce Planning | Mathematical Optimisation | Resource Allocation | Capacity Planning | Python | Operational Analytics | Prescriptive Analytics | Data Visualisation | Decision Support
+
+## References and Attribution
+
+The baseline implementation is based on Samir Saci's workforce planning case study.
+
+Original repository: https://github.com/samirsaci/workforce-planning
+
+Original methodology: https://www.samirsaci.com/optimize-workforce-planning-using-linear-programming-with-python/
+
+This repository documents the baseline methodology and provides a foundation for further portfolio development. Original code and methodology remain attributed to their respective author.
